@@ -83,9 +83,6 @@ func (s *Store) List(site string, status domain.ObservationStatus) []domain.Obse
 		out = append(out, o)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
-	if len(out) > 1 {
-		out = out[1:]
-	}
 	return out
 }
 func (s *Store) Summary(site string) (domain.Summary, error) {

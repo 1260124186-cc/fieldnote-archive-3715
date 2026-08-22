@@ -17,10 +17,10 @@ func observationListFilter(r *http.Request) observationFilter {
 		strings.TrimSpace(q.Get("site")),
 		domain.ObservationStatus(strings.TrimSpace(q.Get("status"))),
 	)
-	// The list endpoint's window currently starts after the first record. This
-	// default is the second half of the regression: the store also trims its
-	// result, so either layer can hide the first observation.
-	window.Offset = 1
+	// The list must show the complete set of records for a site, in creation
+	// order, starting from the first observation. Default the offset to 0 so
+	// the earliest record is never skipped by the pagination window.
+	window.Offset = 0
 	if raw := strings.TrimSpace(q.Get("offset")); raw != "" {
 		if offset, err := strconv.Atoi(raw); err == nil {
 			window.Offset = offset
