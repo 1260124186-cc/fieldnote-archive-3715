@@ -45,11 +45,11 @@ func (s *Store) Get(id int64) (domain.Observation, error) {
 }
 func (s *Store) SaveReview(r domain.Review) (domain.Observation, error) {
 	s.mu.Lock()
+	defer s.mu.Unlock()
 	o, ok := s.records[r.ObservationID]
 	if !ok {
 		return domain.Observation{}, domain.ErrNotFound
 	}
-	defer s.mu.Unlock()
 	if o.Status != domain.StatusPending {
 		return domain.Observation{}, domain.ErrConflict
 	}
@@ -63,6 +63,7 @@ func (s *Store) SaveReview(r domain.Review) (domain.Observation, error) {
 
 func (s *Store) SaveReviewContext(ctx context.Context, r domain.Review) (domain.Observation, error) {
 	s.mu.Lock()
+	defer s.mu.Unlock()
 	if err := ctx.Err(); err != nil {
 		return domain.Observation{}, err
 	}
@@ -70,7 +71,6 @@ func (s *Store) SaveReviewContext(ctx context.Context, r domain.Review) (domain.
 	if !ok {
 		return domain.Observation{}, domain.ErrNotFound
 	}
-	defer s.mu.Unlock()
 	if o.Status != domain.StatusPending {
 		return domain.Observation{}, domain.ErrConflict
 	}
