@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "name": "fieldnote-archive",
+  "summary": "面向野外调查团队的生态观察记录归档与审核服务",
+  "user_roles": [
+    "采集员",
+    "审核员",
+    "研究协调员"
+  ],
+  "entities": [
+    "observation",
+    "site",
+    "review",
+    "summary"
+  ],
+  "workflows": [
+    {
+      "id": "ingest-observation",
+      "name": "提交观察记录",
+      "actor": "采集员",
+      "entry": "POST /api/observations",
+      "steps": [
+        "校验观察时间、地点、物种和数量",
+        "规范化标签并保存待审核记录"
+      ],
+      "success": "返回 pending 观察记录",
+      "failure": "非法字段返回 400",
+      "verification": "POST 后读取记录"
+    },
+    {
+      "id": "review-observation",
+      "name": "审核观察记录",
+      "actor": "审核员",
+      "entry": "POST /api/observations/{id}/review",
+      "steps": [
+        "读取待审核记录并检查状态",
+        "保存意见并转移到 approved 或 needs_changes"
+      ],
+      "success": "返回审核后的记录",
+      "failure": "重复审核返回 409",
+      "verification": "审核后查询状态"
+    },
+    {
+      "id": "query-observations",
+      "name": "查询观察记录",
+      "actor": "研究协调员",
+      "entry": "GET /api/observations",
+      "steps": [
+        "解析地点和状态筛选条件",
+        "使用索引过滤并稳定排序"
+      ],
+      "success": "返回匹配记录",
+      "failure": "未知状态返回 400",
+      "verification": "GET 带筛选参数"
+    },
+    {
+      "id": "summarize-observations",
+      "name": "生成地点摘要",
+      "actor": "研究协调员",
+      "entry": "GET /api/summaries/{site}",
+      "steps": [
+        "读取地点下已批准记录",
+        "聚合物种数量和记录总数"
+      ],
+      "success": "返回摘要",
+      "failure": "不存在地点返回 404",
+      "verification": "GET summary"
+    }
+  ],
+  "module_plan": [
+    {
+      "package": "internal/domain",
+      "workflow_ids": [
+        "ingest-observation",
+        "review-observation"
+      ]
+    },
+    {
+      "package": "internal/store",
+      "workflow_ids": [
+        "ingest-observation",
+        "review-observation",
+        "query-observations",
+        "summarize-observations"
+      ]
+    },
+    {
+      "package": "internal/ingest",
+      "workflow_ids": [
+        "ingest-observation"
+      ]
+    },
+    {
+      "package": "internal/review",
+      "workflow_ids": [
+        "review-observation"
+      ]
+    },
+    {
+      "package": "internal/query",
+      "workflow_ids": [
+        "query-observations",
+        "summarize-observations"
+      ]
+    },
+    {
+      "package": "internal/httpapi",
+      "workflow_ids": [
+        "ingest-observation",
+        "review-observation",
+        "query-observations",
+        "summarize-observations"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "observation API",
+      "workflow_ids": [
+        "ingest-observation",
+        "query-observations"
+      ]
+    },
+    {
+      "name": "review API",
+      "workflow_ids": [
+        "review-observation"
+      ]
+    },
+    {
+      "name": "summary API",
+      "workflow_ids": [
+        "summarize-observations"
+      ]
+    }
+  ]
+}
