@@ -42,8 +42,8 @@ func (o Observation) Validate() error {
 	return nil
 }
 func (o Observation) Normalized() Observation {
-	o.Site = strings.ToUpper(strings.TrimSpace(o.Site))
-	o.Species = strings.ToUpper(strings.TrimSpace(o.Species))
+	o.Site = strings.ToLower(strings.TrimSpace(o.Site))
+	o.Species = strings.ToLower(strings.TrimSpace(o.Species))
 	o.Notes = strings.TrimSpace(o.Notes)
 	return o
 }

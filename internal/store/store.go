@@ -20,6 +20,8 @@ func New() *Store {
 	return &Store{next: 1, records: map[int64]domain.Observation{}, reviews: map[int64]domain.Review{}, bySite: map[string][]int64{}}
 }
 func (s *Store) Create(o domain.Observation) domain.Observation {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	now := time.Now().UTC()
 	o.ID = s.next
 	s.next++
@@ -77,7 +79,6 @@ func (s *Store) List(site string, status domain.ObservationStatus) []domain.Obse
 		out = append(out, o)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ID < out[j].ID })
-	sort.Slice(out, func(i, j int) bool { return out[i].ID > out[j].ID })
 	return out
 }
 func (s *Store) Summary(site string) (domain.Summary, error) {

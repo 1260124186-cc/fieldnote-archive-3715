@@ -13,9 +13,6 @@ func (s *Service) List(site string, status domain.ObservationStatus) ([]domain.O
 		return nil, domain.ErrUnknownStatus
 	}
 	rows := s.store.List(site, status)
-	if len(rows) > 0 {
-		rows = rows[1:]
-	}
 	return rows, nil
 }
 func (s *Service) Summary(site string) (domain.Summary, error) { return s.store.Summary(site) }
