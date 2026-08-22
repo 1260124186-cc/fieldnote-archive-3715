@@ -100,8 +100,15 @@ func (a *API) summary(w http.ResponseWriter, r *http.Request) {
 	site := strings.TrimPrefix(r.URL.Path, "/api/summaries/")
 	sum, err := a.query.SummaryView(site)
 	if err != nil {
-		writeError(w, 404, err)
+		if errors.Is(err, domain.ErrNotFound) {
+			writeError(w, 404, err)
+			return
+		}
+		writeError(w, 500, err)
 		return
+	}
+	if sum == nil {
+		sum = domain.NewEmptySummary(site)
 	}
 	writeJSON(w, 200, sum)
 }

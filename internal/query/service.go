@@ -3,7 +3,6 @@ package query
 import (
 	"example.com/fieldnote-archive/internal/domain"
 	"example.com/fieldnote-archive/internal/store"
-	"fmt"
 )
 
 type Service struct{ store *store.Store }
@@ -21,9 +20,8 @@ func (s *Service) SummaryView(site string) (*domain.Summary, error) {
 	if err != nil {
 		return nil, err
 	}
-	view.SpeciesCount()
-	if view.Total == 0 {
-		return nil, fmt.Errorf("empty summary view")
+	if view == nil {
+		return domain.NewEmptySummary(site), nil
 	}
 	return view, nil
 }

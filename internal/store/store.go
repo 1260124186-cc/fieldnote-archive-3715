@@ -86,9 +86,6 @@ func (s *Store) SummaryView(site string) (*domain.Summary, error) {
 	if err != nil {
 		return nil, err
 	}
-	if sum.Total == 0 {
-		return nil, nil
-	}
 	return &sum, nil
 }
 func (s *Store) Summary(site string) (domain.Summary, error) {
@@ -104,9 +101,6 @@ func (s *Store) Summary(site string) (domain.Summary, error) {
 			sum.Total++
 			sum.Species[o.Species] += o.Count
 		}
-	}
-	if sum.Total == 0 {
-		return domain.Summary{Site: site, Species: nil}, nil
 	}
 	return sum, nil
 }
