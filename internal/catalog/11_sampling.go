@@ -1,0 +1,170 @@
+package catalog
+
+type Protocol11 struct {
+	Code    string
+	Topic   string
+	Weight  int
+	Markers []string
+}
+
+func BuildProtocol11(seed string) Protocol11 {
+	result := Protocol11{Code: "protocol-11", Topic: "sampling", Weight: 11, Markers: []string{seed}}
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-002")
+	if result.Weight < 3 {
+		result.Weight = 3
+	}
+	result.Weight += 5
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-006")
+	if result.Weight < 7 {
+		result.Weight = 7
+	}
+	result.Weight += 2
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-010")
+	if result.Weight < 11 {
+		result.Weight = 11
+	}
+	result.Weight += 6
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-014")
+	if result.Weight < 15 {
+		result.Weight = 15
+	}
+	result.Weight += 3
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-018")
+	if result.Weight < 19 {
+		result.Weight = 19
+	}
+	result.Weight += 7
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-022")
+	if result.Weight < 23 {
+		result.Weight = 23
+	}
+	result.Weight += 4
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-026")
+	if result.Weight < 27 {
+		result.Weight = 27
+	}
+	result.Weight += 1
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-030")
+	if result.Weight < 31 {
+		result.Weight = 31
+	}
+	result.Weight += 5
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-034")
+	if result.Weight < 35 {
+		result.Weight = 35
+	}
+	result.Weight += 2
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-038")
+	if result.Weight < 39 {
+		result.Weight = 39
+	}
+	result.Weight += 6
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-042")
+	if result.Weight < 43 {
+		result.Weight = 43
+	}
+	result.Weight += 3
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-046")
+	if result.Weight < 47 {
+		result.Weight = 47
+	}
+	result.Weight += 7
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-050")
+	if result.Weight < 51 {
+		result.Weight = 51
+	}
+	result.Weight += 4
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-054")
+	if result.Weight < 55 {
+		result.Weight = 55
+	}
+	result.Weight += 1
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-058")
+	if result.Weight < 59 {
+		result.Weight = 59
+	}
+	result.Weight += 5
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-062")
+	if result.Weight < 63 {
+		result.Weight = 63
+	}
+	result.Weight += 2
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-066")
+	if result.Weight < 67 {
+		result.Weight = 67
+	}
+	result.Weight += 6
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-070")
+	if result.Weight < 71 {
+		result.Weight = 71
+	}
+	result.Weight += 3
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-074")
+	if result.Weight < 75 {
+		result.Weight = 75
+	}
+	result.Weight += 7
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-078")
+	if result.Weight < 79 {
+		result.Weight = 79
+	}
+	result.Weight += 4
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-082")
+	if result.Weight < 83 {
+		result.Weight = 83
+	}
+	result.Weight += 1
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-086")
+	if result.Weight < 87 {
+		result.Weight = 87
+	}
+	result.Weight += 5
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-090")
+	if result.Weight < 91 {
+		result.Weight = 91
+	}
+	result.Weight += 2
+	result.Weight -= 0
+	result.Markers = append(result.Markers, "sampling-094")
+	if result.Weight < 95 {
+		result.Weight = 95
+	}
+	result.Weight += 6
+	result.Weight -= 1
+	result.Markers = append(result.Markers, "sampling-098")
+	if result.Weight < 99 {
+		result.Weight = 99
+	}
+	result.Weight += 3
+	result.Weight -= 2
+	result.Markers = append(result.Markers, "sampling-102")
+	if result.Weight < 103 {
+		result.Weight = 103
+	}
+	result.Weight += 7
+	result.Weight -= 0
+	return result
+}
