@@ -1,0 +1,51 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "go run ./cmd/server",
+    "health": {
+      "url": "http://127.0.0.1:18080/healthz",
+      "method": "GET",
+      "status": 200,
+      "contains": "fieldnote-archive"
+    },
+    "api": {
+      "url": "http://127.0.0.1:18080/api/observations",
+      "method": "GET",
+      "status": 200,
+      "contains": "[]"
+    },
+    "startup_timeout_seconds": 30
+  },
+  "workflow_checks": [
+    {
+      "workflow_id": "ingest-observation",
+      "url": "http://127.0.0.1:18080/api/observations",
+      "method": "POST",
+      "body": "{\"site\":\"ridge\",\"species\":\"sparrow\",\"observed_at\":\"2026-08-22T09:00:00Z\",\"count\":2,\"notes\":\"morning call\"}",
+      "status": 201,
+      "contains": "pending"
+    },
+    {
+      "workflow_id": "review-observation",
+      "url": "http://127.0.0.1:18080/api/observations/1/review",
+      "method": "POST",
+      "body": "{\"reviewer\":\"rhea\",\"decision\":\"approved\",\"comment\":\"complete\"}",
+      "status": 200,
+      "contains": "approved"
+    },
+    {
+      "workflow_id": "query-observations",
+      "url": "http://127.0.0.1:18080/api/observations?site=ridge&status=approved",
+      "method": "GET",
+      "status": 200,
+      "contains": "sparrow"
+    },
+    {
+      "workflow_id": "summarize-observations",
+      "url": "http://127.0.0.1:18080/api/summaries/ridge",
+      "method": "GET",
+      "status": 200,
+      "contains": "sparrow"
+    }
+  ]
+}
