@@ -1,0 +1,3 @@
+package httpapi_test
+import("bytes";"example.com/fieldnote-archive/internal/httpapi";"example.com/fieldnote-archive/internal/ingest";"example.com/fieldnote-archive/internal/query";"example.com/fieldnote-archive/internal/review";"example.com/fieldnote-archive/internal/store";"net/http";"net/http/httptest";"strings";"testing")
+func TestInvalidObservationKeepsClientErrorIdentity(t *testing.T){s:=store.New();h:=httpapi.New(ingest.New(s),review.New(s),query.New(s)).Handler();out:=httptest.NewRecorder();h.ServeHTTP(out,httptest.NewRequest(http.MethodPost,"/api/observations",bytes.NewBufferString(`{"species":"owl","count":1}`)));if out.Code!=400||!strings.Contains(out.Body.String(),"site is required"){t.Fatalf("%d %s",out.Code,out.Body.String())}}
