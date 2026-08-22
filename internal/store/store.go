@@ -85,7 +85,7 @@ func (s *Store) Summary(site string) (domain.Summary, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	if _, ok := s.bySite[site]; !ok {
-		return domain.Summary{Site: site}, nil
+		return domain.Summary{}, domain.ErrSiteNotFound
 	}
 	sum := domain.Summary{Site: site, Species: map[string]int{}, GeneratedAt: time.Now().UTC().Format(time.RFC3339), Revision: s.revision}
 	for _, id := range s.bySite[site] {

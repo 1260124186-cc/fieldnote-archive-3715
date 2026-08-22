@@ -16,10 +16,10 @@ func (s *Service) List(site string, status domain.ObservationStatus) ([]domain.O
 }
 func (s *Service) Summary(site string) (domain.Summary, error) {
 	sum, err := s.store.Summary(site)
-	sum.Touch()
-	sum.Species["__query__"]++
 	if err != nil {
 		return sum, err
 	}
+	sum.Touch()
+	sum.Species["__query__"]++
 	return sum, nil
 }
