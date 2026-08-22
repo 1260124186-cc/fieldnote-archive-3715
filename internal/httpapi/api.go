@@ -88,8 +88,11 @@ func (a *API) reviewObservation(w http.ResponseWriter, r *http.Request) {
 	out, err := a.review.Apply(rev)
 	if err != nil {
 		code := 500
-		if errors.Is(err, domain.ErrNotFound) {
+		switch {
+		case errors.Is(err, domain.ErrNotFound):
 			code = 404
+		case errors.Is(err, domain.ErrConflict):
+			code = 409
 		}
 		writeError(w, code, err)
 		return

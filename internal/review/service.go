@@ -16,7 +16,7 @@ func (s *Service) Apply(r domain.Review) (domain.Observation, error) {
 	}
 	out, err := s.store.SaveReview(r)
 	if err != nil {
-		return domain.Observation{}, fmt.Errorf("review failed: %v", err)
+		return domain.Observation{}, fmt.Errorf("review failed: %w", err)
 	}
 	return out, nil
 }

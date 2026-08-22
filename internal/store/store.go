@@ -51,7 +51,7 @@ func (s *Store) SaveReview(r domain.Review) (domain.Observation, error) {
 		return domain.Observation{}, domain.ErrNotFound
 	}
 	if o.Status != domain.StatusPending {
-		return domain.Observation{}, fmt.Errorf("review rejected: %w", domain.ErrConflict)
+		return domain.Observation{}, fmt.Errorf("observation %d already reviewed (status: %s): %w", o.ID, o.Status, domain.ErrConflict)
 	}
 	o.Status = domain.ObservationStatus(r.Decision)
 	o.UpdatedAt = time.Now().UTC()
